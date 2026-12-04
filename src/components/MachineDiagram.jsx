@@ -217,7 +217,11 @@ function PhotoDiagram({ config }) {
       </div>
 
       <div className="real-image-wrapper">
-        <img src={config.src} alt={config.alt} className="real-photo" />
+        <img
+          src={`${import.meta.env.BASE_URL}${config.src.replace(/^\//, "")}`}
+          alt={config.alt}
+          className="real-photo"
+        />
 
         {config.pins.map((pin) => (
           <div
